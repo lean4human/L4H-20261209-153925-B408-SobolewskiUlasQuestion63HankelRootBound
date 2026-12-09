@@ -24,6 +24,30 @@
           "value": "统一上界会把所有这些行列式多项式的根限制在同一个圆盘内。根为代数整数，且其所有代数共轭也是根，因此统一上界还将推出任意给定次数上限内只有有限多个根。"
         }
       },
+      "review": {
+        "boundary_cases": "The size restriction includes $n=2$, where the determinant is the constant $-1$. Sizes zero and one are outside Question 6.3. The complex parameter ranges over the entire field, including $t=0$ and $t=2$ at sizes where those parameters are roots.",
+        "correspondence": {
+          "conclusion": "The source asks for one real M bounding |t| whenever H(n,t)=0. The Lean existential over M:ℝ and implication hankel n t = 0 → ‖t‖ ≤ M has the same direction and shared bound.",
+          "correspondence": "The displayed English and Chinese statements use balanced inline and display math delimiters, and every substantive symbol has a Lean counterpart. The norm ‖t‖ is the complex absolute value represented by |t| in the paper.",
+          "definitions": "The source §1.1 definition uses the finite binary expansion of each nonnegative integer and S(n,t)=Σ ε_j t^j, followed by H(n,t)=[S(i+j,t)] and its determinant. The Lean lets implement those same objects with least-significant-first Nat.digits and Matrix.det.",
+          "hypotheses": "The source ranges over integer sizes n ≥ 2 and complex parameters t, with binary digits ε_j in {0,1} and only finitely many nonzero digits. The Lean types ℕ and ℂ encode these domains and 2 ≤ n supplies the lower bound.",
+          "reviewer": "site-review-igs-qmfnkpQapj4tkEDg9OX_LjL5k1p11zAZbhY8QFQ",
+          "scope": "Question 6.3 asks for a uniform radius. The next paragraph records experimental evidence about sharpness and approach by real roots. Question 6.2 concerns multiplicities and Question 6.4 concerns fixed-degree finiteness.",
+          "source_statement": "The exact source question at §6, Question 6.3, printed page 35 asks whether a uniform bound |t| ≤ M is satisfied by all roots of H(n,t) for all n ≥ 2."
+        },
+        "dependencies": "The target depends only on Mathlib's Nat.digits, finite-list mapIdx and sum, complex powers and norm, Fin-indexed matrices, and Matrix.det. No theorem from the partial results is silently promoted to a proof of the open question.",
+        "domains": "The natural-number index u is represented by ℕ, the size n is ℕ with 2 ≤ n, the root variable t is ℂ, and the common bound M is ℝ. Nat.digits 2 is finite and uses least-significant position j=0, matching the source convention.",
+        "evidence": {
+          "audit_sha256": "bbf7afe8151d1884df45efc06ff573041b0de207da3ec9d3d70c6777cac6b749",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4853f4812b9df1ce3adb5ada7a103be3f79e7dbea4ede9776c6bc6769c5a3776"
+        },
+        "nonvacuity": "Section 5, page 26 records that the parameters $t=0$ and $t=2$ give zeros at each size $n\\ge3$. The root condition is attained and the uniform bound must therefore be at least two.",
+        "preparer": "site-publication-7800e1819c2d113a489887821b22570bf3daa985",
+        "reviewer": "site-review-igs-qmfnkpQapj4tkEDg9OX_LjL5k1p11zAZbhY8QFQ",
+        "source_sha256": "8d7365604d211653992caf85850915da32e75d437b35a1578e0cc16636c0873e",
+        "target_digest": "8e1bc4a6475de1644b832ed58a5fb151d361349ca594bed97618acf950fbaf8f"
+      },
       "source": {
         "authors": [
           "Bartosz Sobolewski",
@@ -35,7 +59,7 @@
         "revision": "7800e1819c2d113a489887821b22570bf3daa985",
         "sha256": "8d7365604d211653992caf85850915da32e75d437b35a1578e0cc16636c0873e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8e1bc4a6475de1644b832ed58a5fb151d361349ca594bed97618acf950fbaf8f"
     }
   }
