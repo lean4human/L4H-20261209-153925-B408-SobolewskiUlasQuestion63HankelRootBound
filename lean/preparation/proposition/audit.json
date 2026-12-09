@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For digit input zero the finite weighted sum is zero, as every binary digit of zero vanishes. At $t=0$ the position-zero weight is one, and every strictly higher power contributes zero.",
+      "clause": "binary-digit-definition",
+      "conclusion": "The resulting finite sum is the polynomial S(u,t) for every complex t. The Lean list sum has the same value because all omitted higher digits are zero.",
+      "definitions": "The source weights the digit ε_j by t^j beginning at the least significant position. `mapIdx fun j d => (d : ℂ) * t ^ j` applies exactly that index and embeds each binary digit into ℂ.",
+      "dependencies": "The only implementation dependency is the standard Mathlib Nat.digits representation and finite sum. It introduces no theorem about roots or any restriction on t. ",
+      "hypotheses": "Binary digits are zero or one and eventually vanish in the source. Base-two Nat.digits has those values and finite support, so no extra hypothesis is required in the Lean definition.",
+      "nonvacuity": "For every u and t the digit sum is a well-defined complex number, so the determinant predicate can be evaluated at all parameters required by the question.",
+      "quantifiers": "The source's finite binary expansion is for each nonnegative integer, while the Lean digitSum accepts every u : ℕ and computes its finite Nat.digits 2 list. This is the same universal domain.",
+      "scope_and_credit": "Sobolewski and Ulas introduce this weighted sum in §1.1 using a finite binary expansion. Writing their sum with zeros in all later positions gives the same definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin n is nonempty for every n≥2 required by the question, and the definition remains total for n=0 or 1 without altering the restricted proposition.",
+      "clause": "hankel-definition",
+      "conclusion": "The Lean name hankel denotes the scalar determinant. The later equation hankel n t = 0 thus expresses that t is a root of the determinant polynomial.",
+      "definitions": "The source entry at (i,j) is S(i+j,t), and H(n,t) is its determinant. Lean computes digitSum (i.val + j.val) t and then applies Matrix.det to the same indexed matrix.",
+      "dependencies": "The correspondence uses only finite matrix indexing and Matrix.det. It does not rely on the partial factorization results at special sizes or parameters.",
+      "hypotheses": "The entries are complex because t is complex and the digit sum is embedded in ℂ. The determinant therefore has the source's coefficient field and no unmentioned real restriction.",
+      "nonvacuity": "The determinant is a finite algebraic expression for every n and t. Consequently the root implication has the same operational meaning as the source's phrase every complex root.",
+      "quantifiers": "For each natural size n, the source indexes both matrix coordinates from 0 through n−1. The Lean matrix uses Fin n for both coordinates, giving exactly those n by n entries.",
+      "scope_and_credit": "The Hankel notation is the authors' §1.1 definition. The registration credits Sobolewski and Ulas for the source question, while no later result is attributed as a solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At $n=2$ the determinant is $-1$, so this size contributes no roots. The size cutoff excludes $n=1$, where the sole entry is the zero digit sum. At $n\\ge3$ the root quantifier includes parameters such as zero and two.",
+      "clause": "question-6-3",
+      "conclusion": "Both forms assert existence of a real uniform upper bound, and both use the same implication direction from vanishing determinant to modulus at most M. Neither asserts the experimentally suggested optimal constant.",
+      "definitions": "The source absolute value |t| is the complex norm ‖t‖ in Lean. The determinant predicate is represented by hankel n t = 0, with no change from root language to an unrelated algebraic condition.",
+      "dependencies": "The statement uses the preceding digit-sum and determinant definitions, the zero test in the complex field, and its norm. The cited results on special families and parameters establish no premise of the Lean target.",
+      "hypotheses": "The only explicit size hypothesis is n≥2. There is no hidden fixed n, fixed t, or real-root assumption in either the paper question or the Lean target.",
+      "nonvacuity": "Section 5 lists $H(n,0)=H(n,2)=0$ for $n\\ge3$. In particular, the pair $n=3$ and $t=2$ meets the root premise and forces any admissible $M$ to be at least two.",
+      "quantifiers": "The outer existential chooses one real M. Each natural n then has the size premise 2 ≤ n, and the inner universal covers each complex t for which the determinant is zero.",
+      "scope_and_credit": "Question 6.3 was posed by Bartosz Sobolewski and Maciej Ulas on page 35 of the fixed preprint. Theorem 4.4 covers a particular size family, Theorem 4.10 treats the general factorization and real-root signs, and Section 5 treats selected parameters and propagation of some zeros.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4853f4812b9df1ce3adb5ada7a103be3f79e7dbea4ede9776c6bc6769c5a3776",
+  "repository": "lean4human/L4H-20261209-153925-B408-SobolewskiUlasQuestion63HankelRootBound",
+  "reviewer_operation": "site-review-igs-qmfnkpQapj4tkEDg9OX_LjL5k1p11zAZbhY8QFQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README reproduces the digit weights and the determinant defined in §1.1, page 3. Its displayed quantifiers encode the complete existence question in §6, page 35, including the size cutoff at two, every complex root, and the same real bound. The assumptions explain that the digits start at position zero and are eventually zero. The Lean definition implements all of these clauses.",
+  "source_digest": "8d7365604d211653992caf85850915da32e75d437b35a1578e0cc16636c0873e",
+  "target_id": "proposition"
+}

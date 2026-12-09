@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $u=\\sum_{j\\ge0}\\varepsilon_j 2^j$ with binary digits $\\varepsilon_j\\in\\{0,1\\}$, define\n$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_jt^j",
+      "id": "binary-digit-definition",
+      "lean_fragment": "let digitSum (u : ℕ) (t : ℂ) : ℂ :=\n    ((Nat.digits 2 u).mapIdx fun j d => (d : ℂ) * t ^ j).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}",
+      "id": "hankel-definition",
+      "lean_fragment": "let hankel (n : ℕ) (t : ℂ) : ℂ :=\n    (Matrix.of fun i j : Fin n => digitSum (i.val + j.val) t).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\exists M\\in\\mathbb R\\quad\\forall n\\in\\mathbb Z_{\\ge 2}\\quad\\forall t\\in\\mathbb C,\n\\qquad H(n,t)=0\\ \\Longrightarrow\\ |t|\\le M",
+      "id": "question-6-3",
+      "lean_fragment": "∃ M : ℝ, ∀ n : ℕ, 2 ≤ n → ∀ t : ℂ, hankel n t = 0 → ‖t‖ ≤ M",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7800e1819c2d113a489887821b22570bf3daa985",
+  "reading": {
+    "en": {
+      "contribution": "The formal target quantifies over one real bound, every integer size from two onward, and every complex parameter. It states\n\n$$\n\\exists M\\in\\mathbb R\\quad\\forall n\\in\\mathbb Z_{\\ge 2}\\quad\\forall t\\in\\mathbb C,\n\\qquad H(n,t)=0\\ \\Longrightarrow\\ |t|\\le M\n$$\n\nLean enumerates the binary digits with Nat.digits 2 and takes the determinant of a matrix indexed by Fin n.",
+      "credit": "The source explicitly labels this as Sobolewski and Ulas, Question 6.3, in §6 on printed page 35. The registration preserves the open-question status and credits both authors.",
+      "motivation": "The paper defines the binary digit sum $S(u,t)$ and the determinant $H(n,t)$, then asks whether one real radius bounds every complex root for every integer size $n\\ge2$.",
+      "statement": "For each nonnegative integer $u=\\sum_{j\\ge0}\\varepsilon_j 2^j$ with binary digits $\\varepsilon_j\\in\\{0,1\\}$, define\n$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_jt^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$\nIs there a real number $M$ such that every complex root of $H(n,t)$ satisfies $|t|\\le M$ for every integer $n\\ge2$?\n$$\n\\exists M\\in\\mathbb R\\quad\\forall n\\in\\mathbb Z_{\\ge 2}\\quad\\forall t\\in\\mathbb C,\n\\qquad H(n,t)=0\\ \\Longrightarrow\\ |t|\\le M.\n$$",
+      "title": "Sobolewski–Ulas Question 6.3 on a uniform bound for the roots of binary digit Hankel determinants"
+    },
+    "zh": {
+      "contribution": "形式化目标依次量化一个实数上界、从二起的所有整数阶数以及任意复参数。命题写作\n\n$$\n\\exists M\\in\\mathbb R\\quad\\forall n\\in\\mathbb Z_{\\ge 2}\\quad\\forall t\\in\\mathbb C,\n\\qquad H(n,t)=0\\ \\Longrightarrow\\ |t|\\le M\n$$\n\nLean 用 Nat.digits 2 枚举二进制数位，再对 Fin n 索引的矩阵取行列式。",
+      "credit": "原文在第 6 节印刷第 35 页明确标为 Sobolewski 与 Ulas 的问题 6.3。登记保留开放问题归类，并将提出者归于两位作者。",
+      "motivation": "论文先定义二进制数位和 $S(u,t)$ 与行列式 $H(n,t)$，随后询问是否存在一个实数半径，使每个整数阶数 $n\\ge2$ 的全部复根都落在该圆盘内。",
+      "statement": "对每个非负整数 $u=\\sum_{j\\ge0}\\varepsilon_j2^j$，令 $\\varepsilon_j\\in\\{0,1\\}$ 为其二进制数位，定义\n$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_jt^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$\n是否存在实数 $M$，使得对每个整数 $n\\ge2$，$H(n,t)$ 的每个复根 $t$ 都满足 $|t|\\le M$？\n$$\n\\exists M\\in\\mathbb R\\quad\\forall n\\in\\mathbb Z_{\\ge 2}\\quad\\forall t\\in\\mathbb C,\n\\qquad H(n,t)=0\\ \\Longrightarrow\\ |t|\\le M.\n$$",
+      "title": "Sobolewski–Ulas 问题 6.3：二进制数位和 Hankel 行列式的根是否一致有界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153925-B408-SobolewskiUlasQuestion63HankelRootBound",
+  "review_scope": {
+    "boundary_cases": "The size restriction includes $n=2$, where the determinant is the constant $-1$. Sizes zero and one are outside Question 6.3. The complex parameter ranges over the entire field, including $t=0$ and $t=2$ at sizes where those parameters are roots.",
+    "correspondence": {
+      "conclusion": "The source asks for one real M bounding |t| whenever H(n,t)=0. The Lean existential over M:ℝ and implication hankel n t = 0 → ‖t‖ ≤ M has the same direction and shared bound.",
+      "correspondence": "The displayed English and Chinese statements use balanced inline and display math delimiters, and every substantive symbol has a Lean counterpart. The norm ‖t‖ is the complex absolute value represented by |t| in the paper.",
+      "definitions": "The source §1.1 definition uses the finite binary expansion of each nonnegative integer and S(n,t)=Σ ε_j t^j, followed by H(n,t)=[S(i+j,t)] and its determinant. The Lean lets implement those same objects with least-significant-first Nat.digits and Matrix.det.",
+      "hypotheses": "The source ranges over integer sizes n ≥ 2 and complex parameters t, with binary digits ε_j in {0,1} and only finitely many nonzero digits. The Lean types ℕ and ℂ encode these domains and 2 ≤ n supplies the lower bound.",
+      "reviewer": "site-review-igs-qmfnkpQapj4tkEDg9OX_LjL5k1p11zAZbhY8QFQ",
+      "scope": "Question 6.3 asks for a uniform radius. The next paragraph records experimental evidence about sharpness and approach by real roots. Question 6.2 concerns multiplicities and Question 6.4 concerns fixed-degree finiteness.",
+      "source_statement": "The exact source question at §6, Question 6.3, printed page 35 asks whether a uniform bound |t| ≤ M is satisfied by all roots of H(n,t) for all n ≥ 2."
+    },
+    "dependencies": "The target depends only on Mathlib's Nat.digits, finite-list mapIdx and sum, complex powers and norm, Fin-indexed matrices, and Matrix.det. No theorem from the partial results is silently promoted to a proof of the open question.",
+    "domains": "The natural-number index u is represented by ℕ, the size n is ℕ with 2 ≤ n, the root variable t is ℂ, and the common bound M is ℝ. Nat.digits 2 is finite and uses least-significant position j=0, matching the source convention.",
+    "nonvacuity": "Section 5, page 26 records that the parameters $t=0$ and $t=2$ give zeros at each size $n\\ge3$. The root condition is attained and the uniform bound must therefore be at least two.",
+    "preparer": "site-publication-7800e1819c2d113a489887821b22570bf3daa985",
+    "reviewer": "site-review-igs-qmfnkpQapj4tkEDg9OX_LjL5k1p11zAZbhY8QFQ",
+    "source_sha256": "8d7365604d211653992caf85850915da32e75d437b35a1578e0cc16636c0873e",
+    "target_digest": "8e1bc4a6475de1644b832ed58a5fb151d361349ca594bed97618acf950fbaf8f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bartosz Sobolewski",
+      "Maciej Ulas"
+    ],
+    "locator": "§6, Question 6.3, printed p. 35.",
+    "path": "README.md",
+    "prior_credit": "Sobolewski and Ulas give the factorization for $n_k=\\lceil 2^{k+2}/3\\rceil$ in Theorem 4.4, so all roots at these sizes have modulus at most $2$. Theorem 4.10 factors off the powers of $t$ and $2-t$ for every size and proves positivity of the coefficients of the monic remaining factor. This excludes positive real roots other than $2$. Section 5 treats vanishing and nonvanishing at doubled roots of unity and propagates certain known roots across sizes. The text after Question 6.3 reports computational evidence for a candidate sharp bound and for negative real roots approaching its negative from above.",
+    "revision": "7800e1819c2d113a489887821b22570bf3daa985",
+    "sha256": "8d7365604d211653992caf85850915da32e75d437b35a1578e0cc16636c0873e"
+  },
+  "source_digest": "8d7365604d211653992caf85850915da32e75d437b35a1578e0cc16636c0873e",
+  "sources": {
+    "README.md": {
+      "sha256": "8d7365604d211653992caf85850915da32e75d437b35a1578e0cc16636c0873e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Sobolewski and Ulas, Question 6.3, arXiv:2607.09376v1, p. 35. -/\ndef wishpool_target_prop : Prop :=\n  let digitSum (u : ℕ) (t : ℂ) : ℂ :=\n    ((Nat.digits 2 u).mapIdx fun j d => (d : ℂ) * t ^ j).sum\n  let hankel (n : ℕ) (t : ℂ) : ℂ :=\n    (Matrix.of fun i j : Fin n => digitSum (i.val + j.val) t).det\n  ∃ M : ℝ, ∀ n : ℕ, 2 ≤ n → ∀ t : ℂ, hankel n t = 0 → ‖t‖ ≤ M\n",
+    "state": "preparing",
+    "target_digest": "8e1bc4a6475de1644b832ed58a5fb151d361349ca594bed97618acf950fbaf8f"
+  },
+  "target_id": "proposition"
+}
