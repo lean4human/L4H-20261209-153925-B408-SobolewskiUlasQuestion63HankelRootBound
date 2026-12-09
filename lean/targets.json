@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153925-B408-SobolewskiUlasQuestion63HankelRootBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $u=\\sum_{j\\ge0}\\varepsilon_j 2^j$ with binary digits $\\varepsilon_j\\in\\{0,1\\}$, define\n$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_jt^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$\nIs there a real number $M$ such that every complex root of $H(n,t)$ satisfies $|t|\\le M$ for every integer $n\\ge2$?\n$$\n\\exists M\\in\\mathbb R\\quad\\forall n\\in\\mathbb Z_{\\ge 2}\\quad\\forall t\\in\\mathbb C,\n\\qquad H(n,t)=0\\ \\Longrightarrow\\ |t|\\le M.\n$$",
+          "title": "Sobolewski–Ulas Question 6.3 on a uniform bound for the roots of binary digit Hankel determinants",
+          "value": "A uniform bound would place the roots of all these determinant polynomials in a single disk. The roots are algebraic integers and all their Galois conjugates are also roots, so a uniform bound would imply that only finitely many roots have degree at most any fixed integer."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $u=\\sum_{j\\ge0}\\varepsilon_j2^j$，令 $\\varepsilon_j\\in\\{0,1\\}$ 为其二进制数位，定义\n$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_jt^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$\n是否存在实数 $M$，使得对每个整数 $n\\ge2$，$H(n,t)$ 的每个复根 $t$ 都满足 $|t|\\le M$？\n$$\n\\exists M\\in\\mathbb R\\quad\\forall n\\in\\mathbb Z_{\\ge 2}\\quad\\forall t\\in\\mathbb C,\n\\qquad H(n,t)=0\\ \\Longrightarrow\\ |t|\\le M.\n$$",
+          "title": "Sobolewski–Ulas 问题 6.3：二进制数位和 Hankel 行列式的根是否一致有界",
+          "value": "统一上界会把所有这些行列式多项式的根限制在同一个圆盘内。根为代数整数，且其所有代数共轭也是根，因此统一上界还将推出任意给定次数上限内只有有限多个根。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bartosz Sobolewski",
+          "Maciej Ulas"
+        ],
+        "locator": "§6, Question 6.3, printed p. 35.",
+        "path": "README.md",
+        "prior_credit": "Sobolewski and Ulas give the factorization for $n_k=\\lceil 2^{k+2}/3\\rceil$ in Theorem 4.4, so all roots at these sizes have modulus at most $2$. Theorem 4.10 factors off the powers of $t$ and $2-t$ for every size and proves positivity of the coefficients of the monic remaining factor. This excludes positive real roots other than $2$. Section 5 treats vanishing and nonvanishing at doubled roots of unity and propagates certain known roots across sizes. The text after Question 6.3 reports computational evidence for a candidate sharp bound and for negative real roots approaching its negative from above.",
+        "revision": "7800e1819c2d113a489887821b22570bf3daa985",
+        "sha256": "8d7365604d211653992caf85850915da32e75d437b35a1578e0cc16636c0873e"
+      },
+      "state": "preparing",
+      "target_digest": "8e1bc4a6475de1644b832ed58a5fb151d361349ca594bed97618acf950fbaf8f"
+    }
+  }
 }
